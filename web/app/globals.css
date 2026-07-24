@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0a0a0c;
+  --color-panel: #121216;
+  --color-panel-2: #1a1a20;
+  --color-line: #26262e;
+  --color-ink: #ececf1;
+  --color-ink-dim: #9a9aa6;
+  --color-accent: #f97316;
+  --color-accent-soft: #fdba74;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+/* Markdown prose inside assistant messages */
+.prose-msg {
+  line-height: 1.65;
+  font-size: 0.9375rem;
+}
+.prose-msg > * + * {
+  margin-top: 0.75em;
+}
+.prose-msg h1,
+.prose-msg h2,
+.prose-msg h3 {
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-top: 1.4em;
+}
+.prose-msg h1 { font-size: 1.2em; }
+.prose-msg h2 { font-size: 1.1em; }
+.prose-msg h3 { font-size: 1em; }
+.prose-msg a {
+  color: var(--color-accent-soft);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  text-underline-offset: 2px;
+}
+.prose-msg a:hover {
+  color: var(--color-accent);
+}
+.prose-msg code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--color-panel-2);
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.prose-msg pre {
+  background: var(--color-panel-2);
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  padding: 0.9em 1em;
+  overflow-x: auto;
+}
+.prose-msg pre code {
+  background: none;
+  border: none;
+  padding: 0;
+}
+.prose-msg ul,
+.prose-msg ol {
+  padding-left: 1.4em;
+}
+.prose-msg ul { list-style: disc; }
+.prose-msg ol { list-style: decimal; }
+.prose-msg li + li { margin-top: 0.3em; }
+.prose-msg blockquote {
+  border-left: 3px solid var(--color-accent);
+  padding-left: 1em;
+  color: var(--color-ink-dim);
+}
+.prose-msg table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875em;
+  display: block;
+  overflow-x: auto;
+}
+.prose-msg th,
+.prose-msg td {
+  border: 1px solid var(--color-line);
+  padding: 0.45em 0.7em;
+  text-align: left;
+}
+.prose-msg th {
+  background: var(--color-panel-2);
+  font-weight: 600;
+}
+.prose-msg hr {
+  border: none;
+  border-top: 1px solid var(--color-line);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+.thinking-dot {
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}
+.thinking-dot:nth-child(2) { animation-delay: 0.15s; }
+.thinking-dot:nth-child(3) { animation-delay: 0.3s; }
